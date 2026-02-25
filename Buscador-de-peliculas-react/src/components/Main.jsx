@@ -33,7 +33,13 @@ export default function MainContent(props) {
   }, [props.pelicula]);
   return (
     <div className="text-text-light dark:text-text-dark">
-      {peliculaEncontrada ? peliculaEncontrada.Title : error}
+      {peliculaEncontrada ? (
+        <section>
+          <h2>{peliculaEncontrada.Title}</h2>
+        </section>
+      ) : (
+        error
+      )}
     </div>
   );
 }
