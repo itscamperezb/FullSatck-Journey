@@ -1,2 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #f5c518;
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #0f0f0f;
+  --color-card-light: #f3f4f6;
+  --color-card-dark: #1a1a1a;
+  --color-text-light: #121212;
+  --color-text-dark: #ffffff;
+  --color-text-muted: #9ca3af;
+  --color-border-dark: #2a2a2a;
+
+  --font-bebas: "Bebas Neue", sans-serif;
+}

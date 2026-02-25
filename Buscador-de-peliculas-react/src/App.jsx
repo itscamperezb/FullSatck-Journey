@@ -1,16 +1,35 @@
 import { useState, useEffect } from "react";
 
+import Header from "./components/Header";
+import Main from "./components/Main";
 function App() {
   const [darkMode, setDarkMode] = useState(true);
+  const [inputValue, setInputValue] = useState("");
+  const [pelicula, setPelicula] = useState("");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  function handleChange(input) {
+    const busqueda = input.target.value;
+    console.log(busqueda);
+    setInputValue(busqueda);
+  }
+
+  function handleClick() {
+    setPelicula(inputValue);
+    console.log(inputValue);
+  }
   return (
-    <>
-      <div className="bg-amber-400 dark:bg-red-400">Wolaaa</div>
-      <button onClick={() => setDarkMode(!darkMode)}>Toggle</button>
-    </>
+    <div className="min-h-screen bg-bg-light dark:bg-bg-dark">
+      <Header
+        clickDarkMode={() => setDarkMode(!darkMode)}
+        onChange={handleChange}
+        onClick={handleClick}
+      />
+      <Main pelicula={pelicula} />
+    </div>
   );
 }
 
