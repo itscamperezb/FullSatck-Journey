@@ -1,44 +1,70 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { buscarPeli } from "@/lib/tmdb";
+import { X } from "lucide-react";
+type MainProps = {
+  pelicula: string;
+};
+interface Pelicula {
+  id: number;
+  title: string;
+  poster_path: string;
+  overview: string;
+  vote_average: number;
+  release_date: string;
+}
 
-export default function MainContent(props) {
-  const [peliculaEncontrada, setPeliculaEncontrada] = useState(null);
+export default function Main({ pelicula }: MainProps) {
+  const [peliculaEncontrada, setPeliculaEncontrada] = useState<Pelicula | null>(
+    null,
+  );
   const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setError(null);
     setPeliculaEncontrada(null);
-    if (props.pelicula.trim() === "") {
-      setError("Mano, ingresa algo...");
-    } else {
-      async function buscarPeli() {
-        try {
-          const apiKey = "89dccc57";
-          const data = await fetch(
-            `http://www.omdbapi.com/?t=${props.pelicula}&apikey=${apiKey}&`,
-          );
-          const dataJson = await data.json();
-          if (dataJson.Response === "False") {
-            setError("no se encuentra mi rey, mira si lo escribiste bien");
-          } else {
-            setPeliculaEncontrada(dataJson);
-            console.log(dataJson);
-          }
-        } catch (error) {
-          setError("no se encuentra mi rey, mira si lo escribiste bien");
+
+    async function consultarPeli(pelicula: string) {
+      try {
+        if (pelicula.trim() === "") {
+          console.log("Escribe algoo");
+        } else {
+          const solicitud = await buscarPeli(pelicula);
+          console.log(solicitud);
+          setPeliculaEncontrada(solicitud.results[0]);
         }
+      } catch (error) {
+        console.log("no está sirviendo mi rey");
+        setError("No se encontró nada mi rey");
       }
-      buscarPeli(props.pelicula);
     }
-  }, [props.pelicula]);
+    consultarPeli(pelicula);
+  }, [pelicula]);
+  console.log(peliculaEncontrada);
   return (
     <div className="text-text-light dark:text-text-dark">
       {peliculaEncontrada ? (
-        <section>
-          <h2>{peliculaEncontrada.Title}</h2>
+        <section className="flex justify-around items-center relative">
+          <div className="w-1/4 h-1/2 m-8">
+            <h1 className="text-3xl mb-4">{peliculaEncontrada.title}</h1>
+            <img
+              className="object-cover"
+              src={`https://image.tmdb.org/t/p/w500${peliculaEncontrada.poster_path}`}
+              alt={`${peliculaEncontrada.title}`}
+            ></img>
+          </div>
+          <div className="w-1/2">
+            <h2 className="text-2xl">Sinopsis</h2>
+            <p>{peliculaEncontrada.overview}</p>
+          </div>
+
+          <X
+            className="absolute top-4 right-12 bg-amber-500 rounded-full hover:bg-amber-600 "
+            onClick={() => setPeliculaEncontrada(null)}
+          />
         </section>
       ) : (
-        error
+        <h2>{error}</h2>
       )}
     </div>
   );

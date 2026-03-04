@@ -12,10 +12,12 @@ export default function Header(props: any) {
           className="text-text-light dark:text-text-dark bg-bg-light/10 dark:bg-bg-dark/40 p-2 m-2 border-text-light"
           type="text"
           placeholder="Busca tu peli favorita"
+          value={props.inputValue}
           onChange={props.onChange}
+          onKeyDown={props.onKeyDown}
         />
         <Search
-          className="text-text-light dark:text-text-dark"
+          className="text-text-light dark:text-text-dark min-w-16"
           onClick={props.onClick}
         />
         <button

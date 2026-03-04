@@ -14,20 +14,29 @@ function App() {
 
   function handleChange(input: any) {
     const busqueda = input.target.value;
-    console.log(busqueda);
     setInputValue(busqueda);
   }
 
+  function handleEnter(input: any) {
+    const selection = input.key;
+    console.log(selection);
+    if (selection === "Enter") {
+      handleClick();
+    }
+  }
   function handleClick() {
     setPelicula(inputValue);
-    console.log(inputValue);
+    setInputValue("");
   }
+
   return (
     <div className="min-h-screen bg-bg-light dark:bg-bg-dark">
       <Header
         clickDarkMode={() => setDarkMode(!darkMode)}
         onChange={handleChange}
         onClick={handleClick}
+        inputValue={inputValue}
+        onKeyDown={handleEnter}
       />
       <Main pelicula={pelicula} />
       <MoviesCarousel />
